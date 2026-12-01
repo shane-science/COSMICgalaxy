@@ -36,9 +36,13 @@
 #  -- (v3) 17 Mar 2022: updated to run with auto script, so points up to
 #      needed directories.
 #
-#  -- (v4) Updated runtime parser to dynamically read all non-comment
+#  -- (v4) 25 Nov 2026 Updated runtime parser to dynamically read all non-comment
 #      key = value lines from cosmicRuntimeValues.txt into a dictionary.
-#
+#  -- (v4.1) 1 Dec 2026 added back in some duplicative column drops to make
+#      sure we don't screw up NS when we ask for them; will need to go
+#      back and see if this is necessary later. For now, being safe. The
+#      lines are commented (search for v4.1), should be better handled 
+#      once we automate column choosing.
 # --------------------------------------------------------------------
 
 ''' `makeCOSMICcsv`
@@ -281,7 +285,7 @@ reject_col = ['sep', 'porb', 'ecc', 'aj_1', 'aj_2', 'tms_1',
 #with open('../buildFiles/gxProcessInputs.txt','r') as gxProcess:
 #    dataLine = gxProcess.readline()           # read in dataline
 #    parseLine = dataLine.split("=")           # parses line around the = sign
-#    basename = str(parseLine[-1]).strip()     # rstrip removes trailing 
+#    basename = str(parseLine[-1]).strip()     # rstrip removes trailing \n
 
 #    print("Galaxy Basename  = ", basename)    # echo to screen
 
@@ -509,6 +513,13 @@ elif fileformat == 'comp':
             datFileIN = '../gx_data/' + basename + '_' + kstarNameJJ + '_' + gx_componentII + '_metallicity_' + str(metComp) +'.h5'
             gx = pd.read_hdf(datFileIN, key='LISA_population')
             
+            # --- sll 1 Dec 2026: this is the NS trap added back in v4.1 ----
+            if kstarNameJJ in ['He_He','CO_He','CO_CO','ONe_He_ONe']:
+                col_to_del.extend(['RL_1_final', 'RL_2_final'])
+            elif kstarNameJJ in ['NS_He_ONe','BH_He_ONe']:
+                col_to_del.append('RL_2_final')   
+            # --- sll 1 Dec 2026: above is the NS trap added back in v4.1 ----
+
             gx = gx.drop(columns=col_to_del, errors='ignore')
 
             # sll - 16 Jun 2023 -- added this so create a column with what gxComponent star came from
@@ -541,6 +552,13 @@ elif fileformat == 'kstar':
             datFileIN = '../gx_data/' + basename + '_' + kstarNameJJ + '_' + gx_componentII + '_metallicity_' + str(metComp) +'.h5'
             gx = pd.read_hdf(datFileIN, key='LISA_population')
             
+            # --- sll 1 Dec 2026: this is the NS trap added back in v4.1 ----
+            if kstarNameJJ in ['He_He','CO_He','CO_CO','ONe_He_ONe']:
+                col_to_del.extend(['RL_1_final', 'RL_2_final'])
+            elif kstarNameJJ in ['NS_He_ONe','BH_He_ONe']:
+                col_to_del.append('RL_2_final')   
+            # --- sll 1 Dec 2026: above is the NS trap added back in v4.1 ----
+
             gx = gx.drop(columns=col_to_del, errors='ignore')
             
             # sll - 16 Jun 2023 -- added this so create a column with what gxComponent star came from
@@ -574,6 +592,13 @@ elif fileformat == 'full':
             datFileIN = '../gx_data/' + basename + '_' + kstarNameJJ + '_' + gx_componentII + '_metallicity_' + str(metComp) +'.h5'
             gx = pd.read_hdf(datFileIN, key='LISA_population')
 
+            # --- sll 1 Dec 2026: this is the NS trap added back in v4.1 ----
+            if kstarNameJJ in ['He_He','CO_He','CO_CO','ONe_He_ONe']:
+                col_to_del.extend(['RL_1_final', 'RL_2_final'])
+            elif kstarNameJJ in ['NS_He_ONe','BH_He_ONe']:
+                col_to_del.append('RL_2_final')   
+            # --- sll 1 Dec 2026: above is the NS trap added back in v4.1 ----
+           
             gx = gx.drop(columns=col_to_del, errors='ignore')
 
             # sll - 16 Jun 2023 -- added this so create a column with what gxComponent star came from
