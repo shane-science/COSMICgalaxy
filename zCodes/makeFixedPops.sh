@@ -167,14 +167,14 @@ run_component_pops() {
             header_label="THICK DISK"
             done_label="Thick Disk"
             skip_label="THICK DISK POPULATIONS"
-            ini_file="../buildFiles/thickDisk_Params.ini"
+            ini_file="../buildFiles/thick_Params.ini"
             target_subdir="fixed_thickDisk"
             ;;
         makeThinDisk)
             header_label="THIN DISK"
             done_label="Thin Disk"
             skip_label="THIN DISK POPULATIONS"
-            ini_file="../buildFiles/thinDisk_Params.ini"
+            ini_file="../buildFiles/thin_Params.ini"
             target_subdir="fixed_thinDisk"
             ;;
         *)
