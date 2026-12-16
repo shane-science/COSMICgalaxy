@@ -3,7 +3,7 @@
 # ==========================================
 # Basename key for all files associated with this run
 
-Galaxy File (BASENAME no extension)     = gx_topazH
+Galaxy File (BASENAME no extension)     = gx_sandstone
 
 
 # ==========================================
@@ -45,7 +45,7 @@ He_He [10,10]             = 1
 CO_He [11,10]             = 1
 CO_CO [11,11]             = 1
 ONe_He_ONe [12,10,12]     = 1
-NS_He_ONe [13,10,12]      = 1
+NS_He_ONe [13,10,12]      = 0
 BH_He_ONe  [14,10,12]     = 0
 NS_NS [13,13]             = 0
 BH_NS [14,13]             = 0
@@ -85,3 +85,141 @@ csvFLAG (0: no src sep; 1: sep by type) = 1
 
 sllUNIX           = 1
 
+
+
+# ==========================================
+# === CSV OUTPUT COLUMN SELECTION ==========
+# ==========================================
+# FLAG = 0 (exclude); FLAG = 1 (retain if present).
+# Unlisted columns are retained.
+#
+# Units specified in square brackets describe the native units
+# of the quantities delivered by COSMIC and the galaxy pipeline.
+#
+# These unit declarations are authoritative metadata for downstream
+# processing codes that perform physical unit conversions.
+#
+# Unit declarations do not instruct the upstream codes to convert
+# quantities into alternative units.
+#
+# When COSMIC changes its native unit conventions, the corresponding
+# declarations in this file must be updated.
+#
+# Galaxy HDF5 files are unchanged.
+# bin_num [identifier] is mandatory, first, and exported as #bin_num.
+# gxComponent [identifier] is mandatory provenance, added by MakeCSV.
+
+# === BINARY LEVEL QUANTITIES ==============
+
+# COSMIC binary quantities
+tphys                [Myr]                = 1
+sep                  [Rsun]               = 0
+porb                 [days]               = 0
+ecc                  [dimensionless]      = 0
+evol_type            [evolution code]     = 1
+
+# Galactic evolution quantities
+t_birth              [Myr]                = 1
+t_evol_GW            [Myr]                = 1
+sep_final            [Rsun]               = 1
+ecc_final            [dimensionless]      = 1
+porb_final           [days]               = 1
+f_gw_peak            [Hz]                 = 0
+
+# Galactic position quantities
+xGx                  [kpc]                = 1
+yGx                  [kpc]                = 1
+zGx                  [kpc]                = 1
+dist                 [kpc]                = 1
+
+# === STELLAR COMPONENT QUANTITIES =========
+
+# Stellar masses and evolutionary types
+mass_1               [Msun]               = 1
+mass_2               [Msun]               = 1
+
+kstar_1              [stellar code]       = 1
+kstar_2              [stellar code]       = 1
+
+
+# Roche lobe overflow
+RRLO_1               [dimensionless]      = 1
+RRLO_2               [dimensionless]      = 1
+
+
+# Stellar evolutionary times
+aj_1                 [Myr]                = 0
+aj_2                 [Myr]                = 0
+
+tms_1                [Myr]                = 0
+tms_2                [Myr]                = 0
+
+
+# Stellar core masses
+massc_he_layer_1     [Msun]               = 0
+massc_he_layer_2     [Msun]               = 0
+
+massc_co_layer_1     [Msun]               = 0
+massc_co_layer_2     [Msun]               = 0
+
+
+# Stellar radii and previous masses
+rad_1                [Rsun]               = 1
+rad_2                [Rsun]               = 1
+
+mass0_1              [Msun]               = 0
+mass0_2              [Msun]               = 0
+
+
+# Luminosities and temperatures
+lum_1                [Lsun]               = 1
+lum_2                [Lsun]               = 1
+
+teff_1               [K]                  = 1
+teff_2               [K]                  = 1
+
+
+# Core and envelope structure
+radc_1               [Rsun]               = 0
+radc_2               [Rsun]               = 0
+
+menv_1               [Msun]               = 0
+menv_2               [Msun]               = 0
+
+renv_1               [Rsun]               = 0
+renv_2               [Rsun]               = 0
+
+
+# Stellar rotation
+omega_spin_1         [rad/yr]             = 1
+omega_spin_2         [rad/yr]             = 1
+
+
+# Magnetic fields and accretion history
+B_1                  [G]                  = 1
+B_2                  [G]                  = 1
+
+bacc_1               [Msun]               = 0
+bacc_2               [Msun]               = 0
+
+tacc_1               [Myr]                = 0
+tacc_2               [Myr]                = 0
+
+
+# Evolutionary epochs and black hole spins
+epoch_1              [Myr]                = 0
+epoch_2              [Myr]                = 0
+
+bhspin_1             [dimensionless]      = 0
+bhspin_2             [dimensionless]      = 0
+
+
+# Final Roche lobe radii: conditional on stellar type.
+# Historical population-specific rejection rules in comp, kstar and full
+# override these flags; sep retains available quantities according to flags.
+RL_1_final           [Rsun]               = 1
+RL_2_final           [Rsun]               = 1
+
+# ==========================================
+# === END CSV OUTPUT COLUMN SELECTION ======
+# ==========================================
