@@ -30,7 +30,7 @@ __credits__ = 'Scott Coughlin <scott.coughlin@ligo.org>'
 __all__ = ['mass_weighted_number', 'select_component_mass',
            'sample_sech_squared', 'sample_exponential_radial',
            'sample_exponential_vertical', 'sample_exponential_square_radial',
-           'galactic_positions']
+           'galactic_positions', 'heliocentricDistance']
 
 
 G = 6.67384*math.pow(10, -11.0)
@@ -51,9 +51,37 @@ geo_mass = G/c**2
 # solar coordinates in the galaxy: in parsecs from
 # (Chaper 8 of Galactic Structure and stellar Pops book) Yoshii (2013)
 ############################################################################
-x_sun = 8.0
-y_sun = 0.0
-z_sun = 25.0/1000.0
+# Historical specification (superseded; numerical units were kpc):
+# x_sun = 8.0
+# y_sun = 0.0
+# z_sun = 25.0/1000.0
+
+# Fixed Astropy Galactocentric v4.0 spatial parameters for reproducibility.
+# GRAVITY Collaboration (2018), A&A, 615, L15: 8.122 kpc.
+# https://ui.adsabs.harvard.edu/abs/2018A%26A...615L..15G/abstract
+# Bennett & Bovy (2019), MNRAS, 482, 1417: 20.8 pc.
+# https://ui.adsabs.harvard.edu/abs/2019MNRAS.482.1417B/abstract
+# https://docs.astropy.org/en/stable/coordinates/galactocentric.html
+# Right-handed Galactocentric axes: Sun on negative x side, +y toward
+# approximately l=90 degrees, +z toward the North Galactic Pole.
+# All Cartesian coordinates are in kpc.
+solarGalcenDistance = 8.122
+solarHeight = 20.8 / 1000.0
+xSun = -np.sqrt(solarGalcenDistance**2 - solarHeight**2)
+ySun = 0.0
+zSun = solarHeight
+
+
+def heliocentricDistance(xGx, yGx, zGx):
+    """Return heliocentric distance [kpc] from Cartesian coordinates [kpc].
+
+    Accepts scalar coordinates or broadcast-compatible array-like inputs.
+    Uses the fixed Solar position defined above.
+    """
+    return np.sqrt((np.asarray(xGx) - xSun)**2
+                   + (np.asarray(yGx) - ySun)**2
+                   + (np.asarray(zGx) - zSun)**2)
+
 
 def mass_weighted_number(dat, total_sampled_mass, component_mass):
     """Compute the total number of systems in the synthetic catalog
@@ -200,8 +228,10 @@ def sample_exponential_square_radial(size, scale_height):
 
 def galactic_positions(gx_component, size, model='McMillan'):
     """Sample a set of Galactic positions of size=size distributed
-    according to the user specified model. X,Y,Z positions in [pc];
-    Galactocentric distance in [kpc]
+    according to the user specified model. X,Y,Z positions are in [kpc].
+    The right-handed Astropy spatial convention places the Sun on the
+    negative x side, with +y approximately toward l=90 degrees and +z
+    toward the North Galactic Pole.
 
     Parameters
     ----------
@@ -216,7 +246,7 @@ def galactic_positions(gx_component, size, model='McMillan'):
     -------
     xGx, yGx, zGx, inc, OMEGA, omega : array
         Array of sampled positions in Galactic cartesian coordinates
-        centered on the Galactic center and orientations in radians
+        centered on the Galactic center [kpc] and orientations in radians
     """
     # SAMPLE FROM VERY SIMPLE DISTRIBUTION FUNCTIONS
     ###########################################################################

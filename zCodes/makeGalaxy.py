@@ -54,6 +54,7 @@
 import numpy as np
 import pandas as pd
 import MW_maker_lw
+import MC_samp
 from scipy.interpolate import interp1d
 
 import matplotlib.pyplot as plt
@@ -250,6 +251,12 @@ print("LISA csvFLAG           = ", csvFLAG)
 # Unix Environment Flag ------------------------------------
 sllUNIX = int(runtimeVals['sllUNIX'])
 print("sllUNIX Flag           = ", sllUNIX, "\n", flush=True)
+
+# Adopted Solar position and coordinate convention -----------------------
+print("Solar Galactocentric distance (kpc) = ", MC_samp.solarGalcenDistance)
+print("Solar height (pc) = ", MC_samp.solarHeight * 1000.0)
+print("Solar Cartesian position (kpc) = ", (MC_samp.xSun, MC_samp.ySun, MC_samp.zSun))
+print("Spatial convention = Astropy Galactocentric v4.0\n", flush=True)
 
 
 # ===========================================================

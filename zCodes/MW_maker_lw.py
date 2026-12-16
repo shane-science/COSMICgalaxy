@@ -516,6 +516,21 @@ def gx_sample(conv, gx_component, n_pop):
 
 
 # ==========================================================================
+# FUNCTION: assignGalacticPositions
+# ==========================================================================
+def assignGalacticPositions(population, gxComponent):
+    """Assign McMillan spatial coordinates and centralized distances [kpc]."""
+    # Orientation angles are generated in the original order but not saved.
+    xGx, yGx, zGx, inclination, ascendingNode, periapsis = MC_samp.galactic_positions(
+        gx_component=gxComponent, model='McMillan', size=len(population))
+    population['xGx'] = xGx
+    population['yGx'] = yGx
+    population['zGx'] = zGx
+    population['dist'] = MC_samp.heliocentricDistance(xGx, yGx, zGx)
+    return population
+
+
+# ==========================================================================
 # FUNCTION: LISA_galaxy
 # ==========================================================================
 # This version of LISA_Galaxy from KMB, June 2021
@@ -563,11 +578,7 @@ def LISA_Galaxy(conv, gx_component, m_sim_tot, kstars, dat_write):
             pop_LISA = gx_samp.loc[gx_samp.f_gw_peak > 1e-5].copy()     # ### Make a cut, only keep f greater than listed value
             
             # since we are going to write to the file, in the loop we need to compute the positions here too
-            xGx, yGx, zGx, inc, omega, OMEGA = MC_samp.galactic_positions(gx_component=gx_component, model='McMillan', size=len(pop_LISA))
-            pop_LISA['xGx'] = xGx
-            pop_LISA['yGx'] = yGx
-            pop_LISA['zGx'] = zGx
-            pop_LISA['dist'] = ((xGx - 8.0)**2 + (yGx - 0)**2 + (zGx - 0.2)**2)**0.5
+            pop_LISA = assignGalacticPositions(pop_LISA, gx_component)
 
             # import pdb
             # pdb.set_trace()
@@ -585,11 +596,9 @@ def LISA_Galaxy(conv, gx_component, m_sim_tot, kstars, dat_write):
         pop_LISA = gx_samp.loc[gx_samp.f_gw_peak > 1e-5].copy()    # ### Make a cut, only keep f greater than listed value
     
         # since we are writing to the file, we should compute the positions here before we write
-        xGx, yGx, zGx, inc, omega, OMEGA = MC_samp.galactic_positions(gx_component=gx_component, model='McMillan', size=len(pop_LISA))
-        pop_LISA['xGx'] = xGx
-        pop_LISA['yGx'] = yGx
-        pop_LISA['zGx'] = zGx
-        pop_LISA['dist'] = ((xGx - 8.0)**2 + (yGx - 0)**2 + (zGx - 0.027)**2)**0.5  # z offset correct 0.2 -> 0.027, sll 8 Nov 2023
+        # z offset correct 0.2 -> 0.027, sll 8 Nov 2023
+        # Historical correction superseded by centralized Astropy v4.0 position.
+        pop_LISA = assignGalacticPositions(pop_LISA, gx_component)
         myCount = myCount + len(pop_LISA)
         dat_store.append('LISA_population', pop_LISA)
 
