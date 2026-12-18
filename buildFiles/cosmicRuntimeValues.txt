@@ -1,14 +1,15 @@
-# ==========================================
-# === BASENAME =============================
-# ==========================================
+# Intended for COSMIC 4.3.4 (informational)
+# =============================================================
+# === BASENAME ================================================
+# =============================================================
 # Basename key for all files associated with this run
 
-Galaxy File (BASENAME no extension)     = gx_sandstone
+Galaxy File (BASENAME no extension)     = sandstone
 
 
-# ==========================================
-# === GALAXY MODEL INPUTS ==================
-# ==========================================
+# =============================================================
+# === GALAXY MODEL INPUTS =====================================
+# =============================================================
 # Values for Fixed Population filenames
 #
 # Flags to make galaxy components
@@ -35,9 +36,9 @@ makeThinDisk      = 1
 makeThickDisk     = 1
 
 
-# ==========================================
-# === BINARY SUB-POPULATIONS ===============
-# ==========================================
+# =============================================================
+# === BINARY SUB-POPULATIONS ==================================
+# =============================================================
 # Flags to create certain binary populations
 #    FLAG = 0 (ignore);  FLAG = 1 (make)
 
@@ -46,15 +47,15 @@ CO_He [11,10]             = 1
 CO_CO [11,11]             = 1
 ONe_He_ONe [12,10,12]     = 1
 NS_He_ONe [13,10,12]      = 0
-BH_He_ONe  [14,10,12]     = 0
+BH_He_ONe [14,10,12]     = 0
 NS_NS [13,13]             = 0
 BH_NS [14,13]             = 0
 BH_BH [14,14]             = 0
 
 
-# ==========================================
-# === LISA PROCESSING INPUTS ===============
-# ==========================================
+# =============================================================
+# === LISA PROCESSING INPUTS ==================================
+# =============================================================
 # Inputs needed to process the LISA data
 
 Sensitivity Curve FILENAME              = ../lisaFiles/LISA2018_esaSTD.csv
@@ -62,11 +63,96 @@ Tobs (YRS)                              = 4
 SNR Threshold                           = 5.0
 ALPHA (Fraction of bin for Chirp)       = 0.5
 wdFLAG (0: none, 1: CR, 2: HLRK, 3: HB) = 1
-csvFLAG (0: no src sep; 1: sep by type) = 1
 
 
-# ==========================================
-# My personal environment has rm and mv mapped:
+# =============================================================
+# === OUTPUT FILE SELECTION ===================================
+# =============================================================
+# Largely used by the gxProcess code for LISA related analysis. 
+# GX files pass only columns from COSMIC output. 
+# GW files collect # relevant GW quantities that were used to do
+# LISA analysis.
+
+# This flag sets whether to output GX and/or GW flags
+outputGXFile             = 1
+outputGWFile             = 1
+
+# The following flags, in combination with GX and GW flags above
+# give fine control on output CSV files from the LISA processing
+# to give either completely combined files, or files separated
+# by binary component members
+# DEFAULT: All populations together ("outputAll")
+#    FLAG = 0 (ignore);  FLAG = 1 (make)
+
+outputAllResolved        = 1
+outputAllChirping        = 1
+outputAllMonochromatic   = 1
+outputAllConfused        = 1
+
+outputWDall              = 0
+outputWDresolved         = 0
+outputWDchirping         = 1
+outputWDmonochromatic    = 0
+
+outputHeHeall            = 0
+outputHeHeresolved       = 0
+outputHeHechirping       = 0
+outputHeHemonochromatic  = 0
+
+outputHeCOall            = 0
+outputHeCOresolved       = 0
+outputHeCOchirping       = 0
+outputHeCOmonochromatic  = 0
+
+outputCOCOall            = 0
+outputCOCOresolved       = 0
+outputCOCOchirping       = 0
+outputCOCOmonochromatic  = 0
+
+outputONeWDall           = 0
+outputONeWDresolved      = 0
+outputONeWDchirping      = 0
+outputONeWDmonochromatic = 0
+
+outputNSall              = 0
+outputNSresolved         = 0
+outputNSchirping         = 0
+outputNSmonochromatic    = 0
+
+outputBHall              = 0
+outputBHresolved         = 0
+outputBHchirping         = 0
+outputBHmonochromatic    = 0
+
+outputNSWDall            = 0
+outputNSWDresolved       = 0
+outputNSWDchirping       = 0
+outputNSWDmonochromatic  = 0
+
+outputNSNSall            = 0
+outputNSNSresolved       = 0
+outputNSNSchirping       = 0
+outputNSNSmonochromatic  = 0
+
+outputBHWDall            = 0
+outputBHWDresolved       = 0
+outputBHWDchirping       = 0
+outputBHWDmonochromatic  = 0
+
+outputBHNSall            = 0
+outputBHNSresolved       = 0
+outputBHNSchirping       = 0
+outputBHNSmonochromatic  = 0
+
+outputBHBHall            = 0
+outputBHBHresolved       = 0
+outputBHBHchirping       = 0
+outputBHBHmonochromatic  = 0
+
+# =============================================================
+# MOST USERS SHOULD SET THIS FLAG TO   sllUNIX = 0
+#
+# This flag exists because my personal environment has rm and mv mapped:
 #
 # alias    rm="rm -i"
 # alias    cp="cp -i"
@@ -75,23 +161,23 @@ csvFLAG (0: no src sep; 1: sep by type) = 1
 # alias    CP="/bin/cp"
 # alias    MV="/bin/mv"
 #
-# normal unix with use mv quietly. in my
-# shell, only MV acts quietly.
+# normal unix with use mv quietly. in my shell, only MV acts quietly.
 #
 #  sllUNIX = 1 (use MV);  sllUNIX = 0 (use mv)
 #
 # most users should set sllUNIX = 0
-# ==========================================
+# =============================================================
 
 sllUNIX           = 1
 
 
 
-# ==========================================
-# === CSV OUTPUT COLUMN SELECTION ==========
-# ==========================================
+# =============================================================
+# === CSV OUTPUT COLUMN SELECTION =============================
+# =============================================================
 # FLAG = 0 (exclude); FLAG = 1 (retain if present).
-# Unlisted columns are retained.
+# In addition to flagged columns, additional columns included in CSV file
+# will be: bin_num, gxComponent, kstar_1, kstar_2.
 #
 # Units specified in square brackets describe the native units
 # of the quantities delivered by COSMIC and the galaxy pipeline.
@@ -108,6 +194,9 @@ sllUNIX           = 1
 # Galaxy HDF5 files are unchanged.
 # bin_num [identifier] is mandatory, first, and exported as #bin_num.
 # gxComponent [identifier] is mandatory provenance, added by MakeCSV.
+# kstar_1 and kstar_2 are mandatory stellar codes.
+#
+#    FLAG = 0 (drop);  FLAG = 1 (keep)
 
 # === BINARY LEVEL QUANTITIES ==============
 
@@ -138,8 +227,6 @@ dist                 [kpc]                = 1
 mass_1               [Msun]               = 1
 mass_2               [Msun]               = 1
 
-kstar_1              [stellar code]       = 1
-kstar_2              [stellar code]       = 1
 
 
 # Roche lobe overflow
