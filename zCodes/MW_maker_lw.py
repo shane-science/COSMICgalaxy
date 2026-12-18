@@ -446,18 +446,22 @@ def GW_evol(pop):
 def gx_sample(conv, gx_component, n_pop):
     # sample the Gx population and assign birth and GW evol times
     pop = conv.sample(n_pop, replace=True)
-    print('Incoming population size is: ',len(pop))
+    # Diagnostic output; uncomment if needed.
+    # print('Incoming population size is: ',len(pop))
 
     pop['t_birth'] = SFH(gx_component=gx_component, n_pop=n_pop)
-    print('tBirth population size is: ',len(pop))
+    # Diagnostic output; uncomment if needed.
+    # print('tBirth population size is: ',len(pop))
     pop['t_evol_GW'] = t_evol_GW(birth_time=pop.t_birth,
                                  formation_time=pop.tphys,
                                  gx_component=gx_component) # time need to evolve to today from creation of DWD
     
     # select out systems which haven't evolved yet
-    print('Initial population size is: ',len(pop))
+    # Diagnostic output; uncomment if needed.
+    # print('Initial population size is: ',len(pop))
     pop = pop.loc[pop.t_evol_GW >= 0]  # takes everythng that makes a DWD
-    print('After removing non-evolved systems, pop size is: ',len(pop))
+    # Diagnostic output; uncomment if needed.
+    # print('After removing non-evolved systems, pop size is: ',len(pop))
     
     # evolve the systems according to Peters 64 evolution
     sep_final, ecc_final = GW_evol(pop)
@@ -480,7 +484,8 @@ def gx_sample(conv, gx_component, n_pop):
     # select out those which have merged
     # print('The size of the population is: ',len(pop))
     pop = pop.loc[(pop.sep_final > 0) & (pop.porb_final*86400 < 1e7)] # why the second case? looks like a lisa cut?
-    print('After removing merged systems, pop size is: ',len(pop))
+    # Diagnostic output; uncomment if needed.
+    # print('After removing merged systems, pop size is: ',len(pop))
 
     #recalculate the radii of the WDs
     #These two lines added 5/1 (natGott)
@@ -497,14 +502,16 @@ def gx_sample(conv, gx_component, n_pop):
     else:
         pop['RL_1_final'] = R_RL(pop.mass_1/pop.mass_2, pop.sep_final)
         pop = pop.loc[pop.rad_1 <= pop.RL_1_final]
-        print('kstar1 number with rstar < RL:',len(pop))
+        # Diagnostic output; uncomment if needed.
+        # print('kstar1 number with rstar < RL:',len(pop))
         
     if pop.kstar_2.isin([13,14]).all():
         pop = pop
     else:
         pop['RL_2_final'] = R_RL(pop.mass_2/pop.mass_1, pop.sep_final)
         pop = pop.loc[pop.rad_2 <= pop.RL_2_final]
-        print('kstar2 number with rstar < RL:',len(pop))
+        # Diagnostic output; uncomment if needed.
+        # print('kstar2 number with rstar < RL:',len(pop))
     
     # old call: pop['f_gw_peak'] = GW_calcs.peak_gw_freq()
     pop['f_gw_peak'] = peak_gw_freq(m1=pop.mass_1*2e30, 
@@ -553,7 +560,8 @@ def LISA_Galaxy(conv, gx_component, m_sim_tot, kstars, dat_write):
         n_pop = MC_samp.mass_weighted_number(component_mass=MC_samp.select_component_mass(gx_component),
                                              dat=conv,
                                              total_sampled_mass=m_sim_tot)
-        print('filtered numbers with a < 100 Rsun {}'.format(n_pop)) 
+        # Diagnostic output; uncomment if needed.
+        # print('filtered numbers with a < 100 Rsun {}'.format(n_pop)) 
 
 # (sll) -- commented out Katie's filename creation and appended to path.
 #       instead I pass in the entire PATH/FILENAME as "dat_write"
@@ -583,7 +591,8 @@ def LISA_Galaxy(conv, gx_component, m_sim_tot, kstars, dat_write):
             # import pdb
             # pdb.set_trace()
             
-            print('Length pop = ',len(pop_LISA),'  ii = ',ii,flush=True)
+            # Diagnostic output; uncomment if needed.
+            # print('Length pop = ',len(pop_LISA),'  ii = ',ii,flush=True)
             
             myCount = myCount + len(pop_LISA)
             

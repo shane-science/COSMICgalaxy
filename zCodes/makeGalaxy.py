@@ -1,6 +1,6 @@
 # CODE    :  makeGalaxy.py
-# AUTHOR  :  Shane L. Larson (s.larson@northwestern.edu)
-# MODIFIED:  17 Mar 2022 (v7)
+# AUTHOR  :  Shane L. Larson (slarson@clarkson.edu)
+# MODIFIED:  17 Dec 2026 (v7)
 # --------------------------------------------------------------------
 # REQUIRES:
 #    -- MW_maker_lw.py   (kmb, sll modded -- uses legwork, "_lw" name)
@@ -137,17 +137,12 @@ with open('../buildFiles/cosmicRuntimeValues.txt','r') as gxInputs:
         # parse any valid 'key = value' line around the first '=' sign
         if '=' in dataLine:
             parseKey, parseVal = dataLine.split('=', 1)
-            parseKey = parseKey.strip()
+            parseKey = " ".join(parseKey.split())  # normalize whitespace within the key
             parseVal = parseVal.strip()
             
-            # auto-cast numeric strings to int/float; keep filepaths and names as str
-            try:
-                if '.' in parseVal or 'e' in parseVal.lower():
-                    runtimeVals[parseKey] = float(parseVal)
-                else:
-                    runtimeVals[parseKey] = int(parseVal)
-            except ValueError:
-                runtimeVals[parseKey] = parseVal
+            # Store runtime values as strings; convert to the required
+            # data type when unpacking individual parameters.
+            runtimeVals[parseKey] = parseVal
 
 # Unpack parsed runtime values into named script variables
 # Basename -------------------------------------------------
@@ -216,7 +211,7 @@ print("ONe_He_ONe Flag  = ", flagONeWD)
 flagONeNS = int(runtimeVals['NS_He_ONe [13,10,12]'])
 print("NS_He_ONe Flag  = ", flagONeNS)
 
-flagONeBH = int(runtimeVals['BH_He_ONe  [14,10,12]'])
+flagONeBH = int(runtimeVals['BH_He_ONe [14,10,12]'])
 print("BH_He_ONe Flag  = ", flagONeBH)
 
 # Heavy Remnant Combos -------------------------------------
@@ -236,14 +231,12 @@ Tobs          = float(runtimeVals['Tobs (YRS)'])
 snrThresh     = float(runtimeVals['SNR Threshold'])
 alphaChirp    = float(runtimeVals['ALPHA (Fraction of bin for Chirp)'])
 wdFLAG        = int(runtimeVals['wdFLAG (0: none, 1: CR, 2: HLRK, 3: HB)'])
-csvFLAG       = int(runtimeVals['csvFLAG (0: no src sep; 1: sep by type)'])
 
 print("LISA Sensitivity Curve = ", sensCurveFile)
 print("LISA Tobs (yrs)        = ", Tobs)
 print("LISA SNR Threshold     = ", snrThresh)
 print("LISA ALPHA             = ", alphaChirp)
 print("LISA wdFLAG            = ", wdFLAG)
-print("LISA csvFLAG           = ", csvFLAG)
  # LISA stuff currently not used in this python script
  # FUTURE PLAN: Make calling Legwork an option?
 
@@ -355,7 +348,7 @@ for kstarII, kstarNameJJ in zip(kstars, kstarsName):
         #   str(metModel) : make a string from the metallicty for current component (read from gxModel.txt)
         
         datFileIN = 'dat_' + 'kstar1_' + str(kstarII[0]) + '_kstar2_' + str(kstarII[-1]) + '_' +  starFormation + '_metallicity_' + str(metComp) + '.h5'
-        datFileOUT = dat_save_path + basename + '_' + kstarNameJJ + '_' + gx_componentII + '_metallicity_' + str(metComp) +'.h5'
+        datFileOUT = dat_save_path + 'gx_' + basename + '_' + kstarNameJJ + '_' + gx_componentII + '_metallicity_' + str(metComp) + '.h5'
         # datLISApwr = dat_save_path+'dat_power_'+kstar_save+'_'+model+ '_metallicity_' + str(metModel) +'.h5'
 
         print('datPath IN = ', dat_path,flush=True)
@@ -452,7 +445,7 @@ for kstarII, kstarNameJJ in zip(kstarsRare, kstarsRareName):
         #  str(metModel) : make a string from the metallicty for current component (read from gxModel.txt)
         
         datFileIN = 'dat_' + 'kstar1_' + str(kstarII[0]) + '_kstar2_' + str(kstarII[-2]) + '_' + str(kstarII[-1]) + '_' +  starFormation + '_metallicity_' + str(metComp) + '.h5'
-        datFileOUT = dat_save_path + basename + '_' + kstarNameJJ +'_'+ gx_componentII + '_metallicity_' + str(metComp) +'.h5'
+        datFileOUT = dat_save_path + 'gx_' + basename + '_' + kstarNameJJ + '_' + gx_componentII + '_metallicity_' + str(metComp) + '.h5'
         # datLISApwr = dat_save_path+'dat_power_'+kstar_save+'_'+model+ '_metallicity_' + str(metModel) +'.h5'
 
         print('datPath IN = ', dat_path,flush=True)

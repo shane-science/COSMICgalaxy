@@ -58,6 +58,19 @@ echo "------------------------------"
 (( SECONDS = 0 ))          ## set time at start of script
 
 # ---------------------------------------------------
+# VALIDATE COSMIC RUNTIME VALUES
+# ---------------------------------------------------
+
+# The validator resides alongside this script in buildCodes/.
+# Stop the pipeline before directory creation if validation fails.
+if ! python ./checkRuntimeValues.py; then
+    echo "ERROR: COSMIC pipeline stopped before processing."
+    exit 1
+fi
+
+echo "------------------------------"
+
+# ---------------------------------------------------
 # Set Up Directories
 # This sets up all the directories I use for my full
 # galaxy build, on the assumption that making the
